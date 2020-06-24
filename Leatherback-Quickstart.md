@@ -100,6 +100,7 @@ It usually opens up by default to port 5000, but look in the terminal just in ca
 Now open up your browser and open http://localhost:5000/api/person/getall
 It should return an empty array since you didnt add anything yet.
 
+All other endpoints can be found on the [endpoints page](https://github.com/Oxidda/Leatherback/wiki/Leatherback-endpoints) ,it also includes an Add so some data can actually be added. Or just do a SQL statement yourself and add something and see if it returns data (Which it should)
 
 
 
