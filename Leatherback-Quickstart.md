@@ -21,14 +21,19 @@
 1. Add the following properties to person:
 ```public string Name {get;set;}
 public DateTime DateOfBirth {get;set;}
-public EmploymentStatus EmplomentStatus {get;set;}```
-1. Implement the interface ```ILeatherbackEntity``` on person.
-1. Create EmploymentStatus Enum with: 
-```None = 0
-Employed = 1
-Unemployed = 2```
+public EmploymentStatus EmplomentStatus {get;set;}
+```
 
-1. Open up Person.cs again and add the attribute LeatherbackController, set the route to something like "api/person" 
+9. Implement the interface ```ILeatherbackEntity``` on person.
+10. Create EmploymentStatus Enum with: 
+
+```
+None = 0
+Employed = 1
+Unemployed = 2
+```
+
+11. Open up Person.cs again and add the attribute LeatherbackController, set the route to something like "api/person" 
 
 The final result of these entities should look something like this:
 
@@ -58,11 +63,12 @@ namespace Leatherback.Example.Models
 }
 ```
 
-1. Create a new class named ```LeatherbackExampleDbContext```, Inherit ```LeatherbackDbContext``` .
+12. Create a new class named ```LeatherbackExampleDbContext```, Inherit ```LeatherbackDbContext``` .
 And add a Property with a DbSet<Person>.
 The DbContext should look something like:
 
-```using Leatherback.Example.Models;
+```
+using Leatherback.Example.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Leatherback.Example.DbContext
@@ -73,24 +79,22 @@ namespace Leatherback.Example.DbContext
 
         public DbSet<Person> Persons { get; set; }
     }
-}```
-
-
-
-1. Now we want Leatherback to know what DbContext to use and a connectionstring so add the following line to register Leatherback (Also this registers all the rest that leatherback needs ). 
+}
+```
+13. Now we want Leatherback to know what DbContext to use and a connectionstring so add the following line to register Leatherback (Also this registers all the rest that leatherback needs ). 
           ```services.UseLeatherback<LeatherbackExampleDbContext>("Server=.;Database=LeatherbackExample;Trusted_Connection=True;");```
 
    As you can see, it requires a connectionstring. Make sure you make a database on your MSSQL instance and create the database you want your tables in,    this example has "LeatherbackExample" .
 
-1. * One more thing to do, we need to create migrations. Since we are using EF here all we need to do is create migrations the EF way (Read more here https://docs.microsoft.com/en-us/ef/core/miscellaneous/cli/dotnet )
+14. One more thing to do, we need to create migrations. Since we are using EF here all we need to do is create migrations the EF way (Read more here https://docs.microsoft.com/en-us/ef/core/miscellaneous/cli/dotnet )
 _* Make sure the EF toolings are installed, by running: dotnet tool install --global dotnet-ef_
 
-1. Afterwards make sure the Design package for ef is installed, by running : dotnet add package Microsoft.EntityFrameworkCore.Design
+15. Afterwards make sure the Design package for ef is installed, by running : dotnet add package Microsoft.EntityFrameworkCore.Design
 
-1. So we want to use the migration in EF, this means first create one, by running the following command: dotnet ef migrations add Initial.
-1. Next update the database with the newly created migration by running: dotnet ef database update .
+16. So we want to use the migration in EF, this means first create one, by running the following command: dotnet ef migrations add Initial.
+17. Next update the database with the newly created migration by running: dotnet ef database update .
 
-1. Next simply type ```dotnet run`` in your terminal and the api should run.
+18. Next simply type ```dotnet run``` in your terminal and the api should run.
 
 It usually opens up by default to port 5000, but look in the terminal just in case.
 Now open up your browser and open http://localhost:5000/api/person/getall
